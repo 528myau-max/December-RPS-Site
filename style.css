@@ -19,7 +19,7 @@ body {
 
 @media (max-width: 1199.98px) {
   body {
-    background-image: url("Images/F4%20(9).png");
+    background-image: url("Images/Pixel%20Background.png");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -28,7 +28,7 @@ body {
 
 @media (min-width: 1200px) {
   body {
-    background-image: url("Images/F4%20(6).png");
+    background-image: url("Images/Doom%20pixel%20background.png");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -38,7 +38,7 @@ body {
 
 body::after {
   content: "";
-  display: none;
+  display: block;
   position: fixed;
   z-index: -1;
   left: -80px;
@@ -53,14 +53,15 @@ body::after {
   transform: rotate(6deg);
   transform-origin: left bottom;
   pointer-events: none;
+  animation: idleLeftImage 1.2s steps(4, end) infinite;
 }
 
 body::before {
   content: "";
-  display: none;
+  display: block;
   position: fixed;
   z-index: -1;
-  bottom: 250px;
+  bottom: 60px;
   right: 16px;
   width: min(240px, 40vw);
   aspect-ratio: 346 / 324;
@@ -70,6 +71,7 @@ body::before {
   background-repeat: no-repeat;
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.65));
   pointer-events: none;
+  animation: idleRightImage 1.2s steps(4, end) infinite;
 }
 
 @keyframes idleLeftImage {
@@ -104,35 +106,56 @@ body::before {
   }
 }
 
-@media (max-width: 1199.98px) {
-  body::after {
-    display: block;
-    animation: idleLeftImage 1.2s steps(4, end) infinite;
+@keyframes playerButtonHover {
+  0%,
+  100% {
+    transform: translateY(0);
   }
+  25% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+}
 
-  body::before {
-    display: block;
-    animation: idleRightImage 1.2s steps(4, end) infinite;
+@keyframes scissorsButtonHover {
+  0%,
+  100% {
+    transform: translate(-12px, 0);
+  }
+  25% {
+    transform: translate(-12px, -6px);
+  }
+  50% {
+    transform: translate(-12px, -1px);
+  }
+  75% {
+    transform: translate(-12px, -4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  body::after {
+  body::after,
+  #paperBtn,
+  #rockBtn,
+  #scissorsBtn {
     animation: none;
   }
-}
 
-.hero {
-  background-color: transparent;
-  padding: 40px 0 28px;
-  border-bottom: 4px solid var(--accent-color);
+  #scissorsBtn {
+    transform: translateX(-12px);
+  }
 }
 
 .score-box {
   background-color: var(--card-bg);
   border-radius: 12px;
-  padding: 12px;
+  padding: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -145,34 +168,38 @@ body::before {
 
 .score-number {
   margin: 0;
-  font-size: 2.5rem;
+  font-size: 1.8rem;
   font-weight: bold;
   color: var(--main-color);
 }
 
 .choice-card {
-  background-color: var(--card-bg);
+  background-color: #2b2b2b;
   border-radius: 16px;
-  padding: 20px;
+  padding: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .choice-card img {
   width: 100%;
-  max-width: 180px;
+  max-width: 120px;
 }
 
 #computerImg[src$="rock.svg"] {
-  content: url("Images/F4%20(3).png");
+  content: url("Images/Pixel%20Doom%20Rock.png");
 }
 
 #computerImg[src$="scissors.svg"] {
-  content: url("Images/F4%20(1).png");
-  max-width: 320px;
+  content: url("Images/Pixel%20Doom%20Scissors.png");
+  max-width: 120px;
 }
 
 #computerImg[src$="paper.svg"] {
-  content: url("Images/F4%20(2).png");
+  content: url("Images/Pixel%20Doom%20Paper.png");
+}
+
+#playerImg[src$="paper.svg"] {
+  content: url("Images/Pixel%20Reed%20Richards.png");
 }
 
 .vs {
@@ -199,6 +226,130 @@ body::before {
 .btn-choice:hover {
   background-color: var(--text-color);
   color: #ffffff;
+}
+
+#paperBtn,
+#rockBtn,
+#scissorsBtn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  cursor: pointer;
+  overflow: hidden;
+  filter: drop-shadow(0 8px 4px rgba(0, 0, 0, 0.55));
+}
+
+#paperBtn:hover,
+#rockBtn:hover,
+#scissorsBtn:hover {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+#paperBtn,
+#rockBtn {
+  animation: playerButtonHover 1.2s steps(4, end) infinite;
+}
+
+#scissorsBtn {
+  animation: scissorsButtonHover 1.2s steps(4, end) infinite;
+}
+
+#paperBtn img,
+#rockBtn img,
+#scissorsBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#rockBtn img {
+  transform: translateY(-2px) scale(1.123);
+  transform-origin: center;
+}
+
+#paperBtn img {
+  transform: scale(1.049);
+  transform-origin: center;
+}
+
+#scissorsBtn img {
+  transform: translateY(-4px) scale(1.072);
+  transform-origin: center;
+}
+
+#choiceButtons {
+  flex-wrap: nowrap;
+}
+
+.game-layout {
+  margin-top: 12px !important;
+}
+
+.game-layout .score-section {
+  margin-bottom: 12px !important;
+}
+
+.game-layout .round-result {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+@media (max-width: 1199.98px) {
+  .game-layout {
+    width: 100%;
+    max-width: none;
+    margin: 0 !important;
+    padding: 8px;
+  }
+
+  .game-layout > .row {
+    justify-content: flex-start !important;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .game-layout .round-result {
+    text-align: left !important;
+  }
+
+  #choiceButtons > div,
+  .choice-card,
+  .score-box {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  .choice-card {
+    width: fit-content;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .score-label,
+  .score-number,
+  .choice-card h2,
+  .vs {
+    text-align: left !important;
+  }
+
+  #paperBtn,
+  #rockBtn,
+  #scissorsBtn,
+  .choice-card img {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+#choiceButtons > div {
+  display: flex;
+  justify-content: center;
 }
 
 .win-banner {
