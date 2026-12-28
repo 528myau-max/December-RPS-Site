@@ -277,6 +277,10 @@ body::before {
   margin: 0;
 }
 
+.versus-display {
+  display: none;
+}
+
 .round-result {
   font-size: 1.3rem;
   font-weight: bold;
@@ -622,27 +626,47 @@ body::before {
 
   .game-layout .score-section > div:first-child::after,
   .game-layout .score-section > div:nth-child(2)::after {
-    content: "";
+    content: none;
+  }
+
+  .versus-display {
     display: block;
     position: absolute;
-    top: 150px;
-    width: 180px;
-    height: 180px;
-    background-position: center;
-    background-size: contain;
-    background-repeat: no-repeat;
+    z-index: 5;
+    top: 205px;
+    left: calc(50% + 193px);
+    width: 540px;
+    height: 300px;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
 
-  .game-layout .score-section > div:first-child::after {
-    left: 73px;
-    background-image: url("Images/F4%20mystery.png");
-    background-size: 180px 180px;
+  .vs-frame {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    width: 540px;
+    height: 300px;
+    transform: translateX(-50%);
+    object-fit: contain;
   }
 
-  .game-layout .score-section > div:nth-child(2)::after {
-    right: 53px;
-    background-image: url("Images/Doom%20mystery.png");
-    background-size: 180px 180px;
+  .vs-mystery {
+    position: absolute;
+    z-index: 1;
+    top: 104px;
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+  }
+
+  .vs-mystery-f4 {
+    left: 88px;
+  }
+
+  .vs-mystery-doom {
+    right: 88px;
   }
 
   .game-layout > .row.align-items-center {
@@ -744,14 +768,22 @@ body::before {
   .character {
     position: absolute;
     bottom: 0;
-    width: 210px;
-    height: 210px;
+    width: 320px;
+    height: 320px;
     background-position: center bottom;
     background-size: contain;
     background-repeat: no-repeat;
+    image-rendering: pixelated;
     transform: translateX(-50%);
     transform-origin: center bottom;
     will-change: transform;
+  }
+
+  @media (min-width: 1600px) {
+    .character {
+      width: 380px;
+      height: 380px;
+    }
   }
 
   .character-sue {
