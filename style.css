@@ -386,6 +386,9 @@ body::before {
   transform: translate(-50%, -50%);
   font-size: clamp(1.35rem, 6vw, 2.15rem);
   font-weight: bold;
+  font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   color: #ffffff;
   line-height: 1;
   text-shadow: 0 2px 2px rgba(0, 0, 0, 0.85);
@@ -811,7 +814,8 @@ body::before {
 
   .game-layout .score-section .player-score-box .score-number,
   .game-layout .score-section .computer-score-box .score-number {
-    font-size: 66px;
+    font-size: 48px;
+    letter-spacing: 1px;
   }
 
   .game-layout .score-section .player-score-box .score-number {
@@ -1072,7 +1076,8 @@ body::before {
 
     .game-layout .score-section .player-score-box .score-number,
     .game-layout .score-section .computer-score-box .score-number {
-      font-size: 66px;
+      font-size: 48px;
+      letter-spacing: 1px;
     }
 
     .versus-display {

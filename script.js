@@ -34,6 +34,43 @@ function playRound(playerChoice) {
     }
     console.log("Computers choice: " + computerChoice)
 
+    let roundResult = "tie";
+
+if (playerChoice === "Rock") {
+    if (computerChoice === "scissors") roundResult = "player";
+    else if (computerChoice === "paper") roundResult = "computer";
+} else if (playerChoice === "Paper") {
+    if (computerChoice === "rock") roundResult = "player";
+    else if (computerChoice === "scissors") roundResult = "computer";
+} else if (playerChoice === "Scissors") {
+    if (computerChoice === "paper") roundResult = "player";
+    else if (computerChoice === "rock") roundResult = "computer";
+}
+
+if (roundResult === "player") {
+    playerWins++;
+    document.getElementById('roundResult').textContent =
+        playerName + " wins the round!";
+} else if (roundResult === "computer") {
+    computerWins++;
+    document.getElementById('roundResult').textContent =
+        "Dr. Doom wins the round!";
+} else {
+    document.getElementById('roundResult').textContent =
+        "Tie!";
+}
+
+document.getElementById('playerScore').textContent = playerWins;
+document.getElementById('computerScore').textContent = computerWins;
+
+if (playerWins === 4 || computerWins === 4) {
+    playerWins = 0;
+    computerWins = 0;
+
+    document.getElementById('playerScore').textContent = "0";
+    document.getElementById('computerScore').textContent = "0";
+}
+
 //Show choices as images on screen
     const playerImages = {
 Rock: "Images/Thing%20rock.png",
@@ -52,8 +89,11 @@ Scissors: "Images/Sue%20Scissors.png"
     document.getElementById('doomMystery').src = computerImages[computerChoice];
 }
 
+
 document.getElementById('specialButton').addEventListener('click', function (event) {
     event.preventDefault();
     document.getElementById('f4Mystery').src = "Images/explosion.png";
     document.getElementById('doomMystery').src = "Images/explosion.png";
+    playerWins = 4;
+    document.getElementById('playerScore').textContent = playerWins;
 });
