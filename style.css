@@ -313,6 +313,7 @@ body::before {
   cursor: pointer;
   overflow: hidden;
   filter: drop-shadow(0 8px 4px rgba(0, 0, 0, 0.55));
+  border-radius: 12px;
 }
 
 #paperBtn:hover,
@@ -320,6 +321,19 @@ body::before {
 #scissorsBtn:hover {
   transform: scale(1.12);
   transition: transform 180ms ease-out;
+}
+
+#paperBtn:focus-visible,
+#rockBtn:focus-visible,
+#scissorsBtn:focus-visible {
+  outline: 4px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+#paperBtn:active,
+#rockBtn:active,
+#scissorsBtn:active {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.55));
 }
 
 #paperBtn,
@@ -520,10 +534,10 @@ body::before {
     z-index: 4;
     top: 29px;
     left: 42px;
-    width: 320px;
-    height: 340px;
+    width: 390px;
+    height: 410px;
     margin: 0;
-    padding: 62px 48px 20px;
+    padding: 76px 58px 24px;
     box-sizing: border-box;
     background-image: url("Images/Select%20box.png");
     background-position: center;
@@ -531,8 +545,8 @@ body::before {
     background-repeat: no-repeat;
     color: #ffffff;
     font-family: "Courier New", monospace;
-    font-size: 1.1rem;
-    line-height: 1.35;
+    font-size: 1.35rem;
+    line-height: 1.45;
     text-align: center;
     text-shadow: 0 2px 2px #000000;
   }
@@ -540,10 +554,10 @@ body::before {
   #greeting.d-none::after {
     content: "Choose your character\A to defeat Dr Doom!\A (First To Four Wins!)";
     display: block;
-    margin-top: 18px;
+    margin-top: 24px;
     white-space: pre-line;
-    font-size: 1rem;
-    line-height: 1.55;
+    font-size: 1.25rem;
+    line-height: 1.65;
   }
 
   .game-layout {
@@ -780,6 +794,155 @@ body::before {
   }
 
   @media (min-width: 1600px) {
+    .character {
+      width: 380px;
+      height: 380px;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .score-box {
+      max-width: 220px;
+    }
+
+    .computer-score-box {
+      max-width: 190px;
+    }
+
+    .choice-card img {
+      max-width: 150px;
+    }
+
+    #paperBtn,
+    #rockBtn,
+    #scissorsBtn {
+      max-width: 130px;
+    }
+
+    .round-result {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    #greeting.d-none {
+      left: 30px;
+      width: 430px;
+      height: 450px;
+      padding: 84px 64px 28px;
+      font-size: 1.45rem;
+    }
+
+    #greeting.d-none::after {
+      margin-top: 28px;
+      font-size: 1.35rem;
+    }
+
+    .game-layout .score-section {
+      left: calc(50% - 520px);
+      width: 1040px;
+      height: 165px;
+    }
+
+    .game-layout .score-section > div:first-child {
+      width: 330px !important;
+    }
+
+    .game-layout .score-section > div:nth-child(2) {
+      width: 285px !important;
+    }
+
+    .game-layout .score-section .score-box {
+      width: 330px;
+      max-width: 330px;
+      height: 165px;
+    }
+
+    .game-layout .score-section .computer-score-box {
+      width: 285px;
+      max-width: 285px;
+      height: 142px;
+    }
+
+    .game-layout .score-section .scoreboard-image {
+      width: 330px;
+      height: 165px;
+    }
+
+    .game-layout .score-section .computer-score-box .scoreboard-image {
+      width: 285px;
+      height: 142px;
+    }
+
+    .game-layout .score-section .player-score-box .score-number,
+    .game-layout .score-section .computer-score-box .score-number {
+      font-size: 58px;
+    }
+
+    .versus-display {
+      top: 190px;
+      left: calc(50% + 193px);
+      width: 620px;
+      height: 344px;
+    }
+
+    .vs-frame {
+      width: 620px;
+      height: 344px;
+    }
+
+    .vs-mystery {
+      top: 119px;
+      width: 124px;
+      height: 124px;
+    }
+
+    .vs-mystery-f4 {
+      left: 101px;
+    }
+
+    .vs-mystery-doom {
+      right: 101px;
+    }
+
+    #choiceButtons {
+      left: 86px;
+      top: 305px;
+      width: 338px;
+      gap: 12px;
+    }
+
+    #choiceButtons > div {
+      width: 94px !important;
+    }
+
+    #paperBtn,
+    #rockBtn,
+    #scissorsBtn {
+      max-width: 94px;
+    }
+
+    .doom-hover {
+      width: clamp(320px, 29vw, 390px);
+      height: clamp(292px, 26.4vw, 355px);
+    }
+
+    .doom-select-panel {
+      right: 4px;
+      bottom: 350px;
+      width: 360px;
+      height: 360px;
+    }
+
+    .doom-select-panel img {
+      width: 84px;
+      height: 84px;
+    }
+
+    .character-lineup {
+      width: clamp(620px, 55vw, 760px);
+    }
+
     .character {
       width: 380px;
       height: 380px;
