@@ -98,9 +98,15 @@
       </div>
     </section>
 
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
+    <section class="win-banner outcome-screen d-none" id="winBanner" aria-live="polite">
+      <h2 id="winMessage" class="visually-hidden">Series over</h2>
+      <img id="victoryImage" class="result-image d-none"
+           src="Images/Victory.png" alt="Victory">
+      <img id="defeatImage" class="result-image d-none"
+           src="Images/Defeat.png" alt="Defeat">
+      <button class="btn btn-reset outcome-reset" id="resetBtn" type="button" aria-label="Play again">
+        <img id="resetImage" class="reset-image" src="Images/F4%20again.png" alt="Play again">
+      </button>
     </section>
 
   </main>

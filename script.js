@@ -64,11 +64,14 @@ document.getElementById('playerScore').textContent = playerWins;
 document.getElementById('computerScore').textContent = computerWins;
 
 if (playerWins === 4 || computerWins === 4) {
-    playerWins = 0;
-    computerWins = 0;
+    const playerWon = playerWins === 4;
 
-    document.getElementById('playerScore').textContent = "0";
-    document.getElementById('computerScore').textContent = "0";
+    document.getElementById('winBanner').classList.remove('d-none');
+    document.getElementById('victoryImage').classList.toggle('d-none', !playerWon);
+    document.getElementById('defeatImage').classList.toggle('d-none', playerWon);
+    document.getElementById('resetImage').src = playerWon
+        ? "Images/F4%20again.png"
+        : "Images/Doom%20again.png";
 }
 
 //Show choices as images on screen
@@ -97,3 +100,13 @@ document.getElementById('specialButton').addEventListener('click', function (eve
     playerWins = 4;
     document.getElementById('playerScore').textContent = playerWins;
 });
+
+document.getElementById('resetBtn').addEventListener('click', function () {
+    playerWins = 0;
+    computerWins = 0;
+
+    document.getElementById('playerScore').textContent = "0";
+    document.getElementById('computerScore').textContent = "0";
+    document.getElementById('winBanner').classList.add('d-none');
+});
+
