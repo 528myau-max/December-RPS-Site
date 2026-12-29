@@ -30,6 +30,25 @@ function playRound(playerChoice) {
     console.log("Computers choice: " + computerChoice)
 
 //Show choices as images on screen
-    document.getElementById('playerImg').src = "images/" + playerChoice + ".svg";
-    document.getElementById('computerImg').src = "images/" + computerChoice + ".svg";
+    const playerImages = {
+Rock: "Images/Thing%20rock.png",
+Paper: "Images/Reed%20paper.png",
+Scissors: "Images/Sue%20Scissors.png"
+    };
+    const computerImages = {
+        rock: "Images/Pixel%20Doom%20Rock.png",
+        paper: "Images/Pixel%20Doom%20Paper.png",
+        scissors: "Images/Pixel%20Doom%20Scissors.png"
+    };
+
+    document.getElementById('playerImg').src = playerImages[playerChoice];
+    document.getElementById('computerImg').src = computerImages[computerChoice];
+    document.getElementById('f4Mystery').src = playerImages[playerChoice];
+    document.getElementById('doomMystery').src = computerImages[computerChoice];
 }
+
+document.getElementById('specialButton').addEventListener('click', function (event) {
+    event.preventDefault();
+    document.getElementById('f4Mystery').src = "Images/explosion.png";
+    document.getElementById('doomMystery').src = "Images/explosion.png";
+});

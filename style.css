@@ -17,6 +17,32 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.special-link {
+  position: fixed;
+  top: 16px;
+  right: -24px;
+  bottom: auto;
+  left: auto;
+  z-index: 10;
+  width: clamp(90px, 12vw, 180px);
+  height: auto;
+  display: block;
+}
+
+.special-link:focus-visible {
+  outline: 4px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.special-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  pointer-events: none;
+}
+
 .doom-hover {
   display: none;
 }
@@ -500,11 +526,8 @@ body::before {
     bottom: 310px;
     width: 300px;
     height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 70px 52px 55px;
+    display: block;
+    padding: 0;
     box-sizing: border-box;
     background-image: url("Images/Doom%20select.png");
     background-position: center;
@@ -517,9 +540,25 @@ body::before {
   }
 
   .doom-select-panel img {
-    width: 70px;
-    height: 70px;
+    position: absolute;
+    width: 72px;
+    height: 72px;
     object-fit: contain;
+  }
+
+  .doom-select-panel img:nth-child(1) {
+    top: 98px;
+    left: 132px;
+  }
+
+  .doom-select-panel img:nth-child(2) {
+    top: 186px;
+    left: 78px;
+  }
+
+  .doom-select-panel img:nth-child(3) {
+    top: 186px;
+    right: 78px;
   }
 
   .doom-hover:hover .doom-select-panel,
@@ -574,8 +613,8 @@ body::before {
     position: absolute;
     top: 55px;
     left: calc(50% - 273px);
-    width: 913px;
-    height: 144px;
+    width: 1120px;
+    height: 185px;
     margin: 0 !important;
     transform: none;
     display: flex;
@@ -588,44 +627,44 @@ body::before {
   }
 
   .game-layout .score-section > div:first-child {
-    width: 286px !important;
+    width: 370px !important;
   }
 
   .game-layout .score-section > div:nth-child(2) {
-    width: 247px !important;
+    width: 320px !important;
   }
 
   .game-layout .score-section .score-box {
-    width: 286px;
-    max-width: 286px;
-    height: 144px;
+    width: 370px;
+    max-width: 370px;
+    height: 185px;
     aspect-ratio: 191 / 96;
     background: none;
   }
 
   .game-layout .score-section .computer-score-box {
-    width: 247px;
-    max-width: 247px;
-    height: 123px;
+    width: 320px;
+    max-width: 320px;
+    height: 160px;
     aspect-ratio: 165 / 82;
     background: none;
   }
 
   .game-layout .score-section .scoreboard-image {
     inset: 0 auto auto 0;
-    width: 286px;
-    height: 144px;
+    width: 370px;
+    height: 185px;
     object-fit: contain;
   }
 
   .game-layout .score-section .computer-score-box .scoreboard-image {
-    width: 247px;
-    height: 123px;
+    width: 320px;
+    height: 160px;
   }
 
   .game-layout .score-section .player-score-box .score-number,
   .game-layout .score-section .computer-score-box .score-number {
-    font-size: 51px;
+    font-size: 66px;
   }
 
   .game-layout .score-section .player-score-box .score-number {
@@ -648,9 +687,9 @@ body::before {
     position: absolute;
     z-index: 5;
     top: 205px;
-    left: calc(50% + 193px);
-    width: 540px;
-    height: 300px;
+    left: calc(50% + 25px);
+    width: 700px;
+    height: 388px;
     transform: translateX(-50%);
     pointer-events: none;
   }
@@ -660,8 +699,8 @@ body::before {
     z-index: 0;
     top: 0;
     left: 50%;
-    width: 540px;
-    height: 300px;
+    width: 700px;
+    height: 388px;
     transform: translateX(-50%);
     object-fit: contain;
   }
@@ -669,18 +708,18 @@ body::before {
   .vs-mystery {
     position: absolute;
     z-index: 1;
-    top: 104px;
-    width: 108px;
-    height: 108px;
+    top: 134px;
+    width: 140px;
+    height: 140px;
     object-fit: contain;
   }
 
   .vs-mystery-f4 {
-    left: 88px;
+    left: 114px;
   }
 
   .vs-mystery-doom {
-    right: 88px;
+    right: 114px;
   }
 
   .game-layout > .row.align-items-center {
@@ -735,6 +774,16 @@ body::before {
 
   .game-layout .round-result {
     display: none;
+    position: absolute;
+    z-index: 6;
+    top: 510px;
+    left: calc(50% + 95px);
+    width: 540px;
+    margin: 0 !important;
+    transform: translateX(-50%);
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 2px #000000;
   }
 
   #choiceButtons {
@@ -876,33 +925,37 @@ body::before {
 
     .game-layout .score-section .player-score-box .score-number,
     .game-layout .score-section .computer-score-box .score-number {
-      font-size: 58px;
+      font-size: 66px;
     }
 
     .versus-display {
       top: 190px;
-      left: calc(50% + 193px);
-      width: 620px;
-      height: 344px;
+      left: calc(50% + 25px);
+      width: 700px;
+      height: 388px;
+    }
+
+    .game-layout .round-result {
+      display: none;
     }
 
     .vs-frame {
-      width: 620px;
-      height: 344px;
+      width: 700px;
+      height: 388px;
     }
 
     .vs-mystery {
-      top: 119px;
-      width: 124px;
-      height: 124px;
+      top: 134px;
+      width: 140px;
+      height: 140px;
     }
 
     .vs-mystery-f4 {
-      left: 101px;
+      left: 114px;
     }
 
     .vs-mystery-doom {
-      right: 101px;
+      right: 114px;
     }
 
     #choiceButtons {
