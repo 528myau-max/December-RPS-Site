@@ -46,6 +46,11 @@
           <p class="score-number" id="playerScore">0</p>
         </div>
       </div>
+      <div class="col-12 col-md-3">
+        <div class="streak-counter" id="streakCounter" aria-live="polite">
+          Streak: 0
+        </div>
+      </div>
       <div class="col-6 col-md-3">
         <div class="score-box computer-score-box">
           <img class="scoreboard-image" src="Images/Doom%20Scoreboard.png" alt="">
@@ -100,6 +105,26 @@
 
     <section class="win-banner outcome-screen d-none" id="winBanner" aria-live="polite">
       <h2 id="winMessage" class="visually-hidden">Series over</h2>
+      <iframe id="victoryMusic"
+              class="victory-music"
+              src="about:blank"
+              frameborder="0"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Victory music">
+      </iframe>
+      <iframe id="defeatMusic"
+              class="victory-music"
+              src="about:blank"
+              frameborder="0"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Defeat music">
+      </iframe>
       <img id="victoryImage" class="result-image d-none"
            src="Images/Victory.png" alt="Victory">
       <img id="defeatImage" class="result-image d-none"
